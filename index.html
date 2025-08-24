@@ -25,7 +25,7 @@
     <a href="homework.html" id="createTestLink">Tạo bài kiểm tra</a>
     <a href="loginfrom.html" id="loginLink">Đăng nhập</a>
     <a href="Registerfrom.html" id="registerLink">Đăng ký</a>
-    <button id="logoutBtn" class="logout-btn" style="display: none;">Đăng xuất</button>
+    <a href="loginfrom.html" id="logoutBtn" style="display: none;">Đăng xuất</a>
   </nav>
 
   <section class="hero">
@@ -95,6 +95,16 @@
   
 });
 
+  const logoutlink = document.getElementById("logoutBtn");
+
+  logoutlink.addEventListener("click", (e) => {
+    e.preventDefault(); // Ngăn nhảy href ngay lập tức
+    signOut(auth).then(() => {
+      window.location.href = "loginfrom.html"; 
+    }).catch((error) => {
+      console.error("Lỗi khi đăng xuất:", error);
+    });
+  });
 </script>
 </body>
 </html>
